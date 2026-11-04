@@ -6,6 +6,18 @@ Oil-spill semantic segmentation for 8-bit SAR imagery. The Streamlit app embeds 
 
 The demo shows a prediction for a dataset test image, not a ground-truth mask. Predictions can contain false positives and should be reviewed against annotations.
 
+## Project Team Members
+
+Suggested division of responsibilities for the OceanGuard project:
+
+| Avatar | Name | GitHub Profile | Role / Contributions |
+| --- | --- | --- | --- |
+| <img src="https://github.com/MohameddTamerr.png?size=96" width="48" alt="Mohamed Tamer" /> | **Mohamed Tamer** | [@MohameddTamerr](https://github.com/MohameddTamerr) | Project architecture, Streamlit integration, interface and deployment. |
+| <img src="https://github.com/mennaaadell.png?size=96" width="48" alt="Menna Allah Mohamed" /> | **Menna Allah Mohamed** | [@mennaaadell](https://github.com/mennaaadell) | U-Net and DeepLabV3+ model training, experiment configuration and checkpoint management. |
+| <img src="https://github.com/FaridaObied.png?size=96" width="48" alt="Farida Sherif" /> | **Farida Sherif** | [@FaridaObied](https://github.com/FaridaObied) | SAR dataset preparation, mask encoding, preprocessing and data validation. |
+| <img src="https://github.com/ahmedramy10.png?size=96" width="48" alt="Ahmed Ramy" /> | **Ahmed Ramy** | [@ahmedramy10](https://github.com/ahmedramy10) | Segmentation inference, native-resolution tiling, prediction masks and overlay generation. |
+| <img src="https://github.com/marwan-ragab.png?size=96" width="48" alt="Marwan Ragab" /> | **Marwan Ragab** | [@marwan-ragab](https://github.com/marwan-ragab) | Model comparison, IoU and Dice evaluation, error analysis and result visualization. |
+
 ## Run locally
 
 ```bash
