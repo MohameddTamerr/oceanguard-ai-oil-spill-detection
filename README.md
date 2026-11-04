@@ -1,0 +1,30 @@
+# OceanGuard AI
+
+Oil-spill semantic segmentation for 8-bit SAR imagery. The Streamlit app embeds the OceanGuard interface and runs the U1, U2, D1, D2 and improved V3 PyTorch models.
+
+![Example prediction](docs/demo-output.png)
+
+The demo shows a prediction for a dataset test image, not a ground-truth mask. Predictions can contain false positives and should be reviewed against annotations.
+
+## Run locally
+
+```bash
+pip install -r oilsight/requirements.txt
+streamlit run oilsight/streamlit_app.py
+```
+
+Clone with Git LFS installed to obtain the model checkpoints (`git lfs pull`). CPU inference is supported; the V3 model uses native-resolution tiles and may take longer. Upload images in PNG, JPEG or 8-bit TIFF format. The app supports images up to 4 megapixels and files up to 15 MB.
+
+## Streamlit Community Cloud
+
+Select this repository and branch `main`, with `oilsight/streamlit_app.py` as the main file. The requirements file is in that directory. The app needs the Git LFS checkpoints; CPU and memory limits may affect startup and inference speed. Verify the deployed app with an image after deployment.
+
+## Files
+
+- `oilsight/streamlit_app.py`: Streamlit entry point and inference bridge.
+- `frontend/src/streamlit-component.jsx`: interface source; `oilsight/streamlit-component.js` is the bundled component.
+- `ml/`: model definitions and inference routines.
+- `saved_models/` and `saved_models_v3/`: trained model checkpoints tracked by Git LFS.
+- `docs/demo-output.png`: example prediction.
+
+This is a research prototype. Class proportions shown in the app are predictions, not accuracy scores.
