@@ -6,6 +6,24 @@ Oil-spill semantic segmentation for 8-bit SAR imagery. The Streamlit app embeds 
 
 The demo shows a prediction for a dataset test image, not a ground-truth mask. Predictions can contain false positives and should be reviewed against annotations.
 
+## Model performance
+
+The five models segment synthetic aperture radar (SAR) imagery into sea, oil spill, look-alike, ship, and land. The four baseline models predict on a 256 × 256 grid, then resize their masks to the original image dimensions using nearest-neighbor interpolation. V3 uses overlapping 256 × 256 tiles at native resolution with a 128-pixel stride and a 0.30 oil probability threshold. [Model registry](oilsight/registry.py) · [Inference code](oilsight/inference.py)
+
+### Test-set results
+
+The evaluation ran the five published checkpoints on CUDA against all 110 test image–mask pairs from the Oil Spill dataset. The local test files were checked byte for byte against the downloaded archive. Scores were calculated from one confusion matrix per model across all valid pixels at the original mask resolution. The 337 pixels with unrecognized mask colors were excluded. These results come from rerunning inference on a previously evaluated test split. [Dataset](https://www.kaggle.com/datasets/nabilsherif/oil-spill/data) · [Metric implementation](oilsight/evaluation.py)
+
+| Model | Training setup | Pixel accuracy | mIoU | Oil IoU |
+| --- | --- | ---: | ---: | ---: |
+| U1 | U-Net from scratch, cross-entropy | 92.98% | 40.87% | 20.22% |
+| U2 | U-Net from scratch, cross-entropy + Dice | 91.69% | 44.20% | 28.56% |
+| D1 | DeepLabV3+ with ImageNet-pretrained ResNet34, cross-entropy | 92.79% | 44.76% | 25.80% |
+| D2 | DeepLabV3+ with ImageNet-pretrained ResNet34, cross-entropy + Dice | 91.82% | 49.10% | 31.95% |
+| V3 | DeepLabV3+ with oil-focused fine-tuning from V2_A | **93.46%** | **62.65%** | **44.26%** |
+
+Pixel accuracy is the percentage of valid pixels assigned the correct class. Mean intersection over union (mIoU) averages the five class IoUs equally. Sea accounts for 90.52% of the labeled test pixels, so mIoU and oil IoU help show how the models handle smaller classes.
+
 ## Project Team Members
 
 Suggested division of responsibilities for the OceanGuard project:
