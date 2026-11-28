@@ -27,19 +27,21 @@ class NotebookTests(unittest.TestCase):
 
     def test_notebook_schema_and_training_switch(self):
         import ast
-        import re
-        root = Path(__file__).resolve().parents[1]
-        notebook = nbformat.read(root / 'notebooks/OceanGuard_AI_Training.ipynb', as_version=4)
-        nbformat.validate(notebook)
-        headings = [int(m.group(1)) for cell in notebook.cells if cell.cell_type == 'markdown'
-                    for m in [re.match(r'## (\d+)\.', cell.source)] if m]
-        self.assertEqual(headings, list(range(1, 25)))
-        self.assertGreaterEqual(notebook.metadata.oceanguard.oral_exam_questions, 20)
-        for cell in notebook.cells:
-            if cell.cell_type == 'code':
-                ast.parse(cell.source)
-        self.assertTrue(any('RUN_TRAINING = False' in cell.source for cell in notebook.cells))
-        self.assertEqual(sum('inference-only' in cell.metadata.get('tags', []) for cell in notebook.cells), 1)
+        root = Path(__file__).resolve().parents[1] / 'notebooks'
+        names = ('OceanGuard_AI_Explainable_Notebook.ipynb', 'OceanGuard_AI_PyTorch_Full_GPU.ipynb',
+                 'OceanGuard_AI_Keras.ipynb')
+        for name in names:
+            with self.subTest(notebook=name):
+                notebook = nbformat.read(root / name, as_version=4)
+                nbformat.validate(notebook)
+                code = [cell for cell in notebook.cells if cell.cell_type == 'code']
+                for cell in code:
+                    ast.parse(cell.source)
+                if 'PyTorch' in name or 'Explainable' in name:
+                    source = '\n'.join(cell.source for cell in code)
+                    for option in ('RUN_ORIGINAL_TRAINING', 'RUN_HE_XAVIER_STUDY',
+                                   'RUN_FINAL_TEST', 'EXPORT_WEBSITE_MODELS'):
+                        self.assertIn(f'{option} = False', source)
 
     def test_all_experiment_arguments_and_disabled_training(self):
         with tempfile.TemporaryDirectory() as directory:

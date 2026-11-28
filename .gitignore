@@ -5,3 +5,16 @@ node_modules/
 dist/
 .env
 .streamlit/secrets.toml
+.ipynb_checkpoints/
+.pytest_cache/
+~$*.docx
+
+# Local dataset and generated experiment artifacts
+/data/
+/output/
+/reports/
+/results/
+/results_*/
+/runs/
+/saved_models_v2/
+/saved_models_inference/

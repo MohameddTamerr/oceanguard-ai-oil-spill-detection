@@ -1,0 +1,9 @@
+{
+  "initializer": "xavier",
+  "max_epochs": 25,
+  "epochs_completed": 20,
+  "best_epoch": 13,
+  "best_val_miou": 0.4092381091011628,
+  "fingerprint": "02ce4e55c4c12d1b0d43ed8fb3f9426e16126b23eb49341bc6b3646ca2175836",
+  "total_seconds": 812.2814651000008
+}

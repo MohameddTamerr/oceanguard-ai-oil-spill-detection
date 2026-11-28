@@ -28,9 +28,9 @@ def directories(root):
     return paths
 
 
-def prepare_context(root, seed=42, val_fraction=.15):
+def prepare_context(root, seed=42, val_fraction=.15, *, data_root=None):
     paths = directories(root)
-    data = paths['root'] / 'data'
+    data = Path(data_root).resolve() if data_root is not None else paths['root'] / 'data'
     report = audit(data)
     write_json(paths['metrics'] / 'dataset_audit.json', report)
     if report['cross_split_duplicates']:
@@ -122,8 +122,9 @@ def predict_image(image_path, model_path, device='cpu'):
             torch.cuda.empty_cache()
 
 
-def experiment_args(root, settings, tag):
-    args = parser().parse_args(['--data', str(Path(root) / 'data'), '--out', str(Path(root) / 'runs'), '--experiments', tag])
+def experiment_args(root, settings, tag, *, data_root=None):
+    data = Path(data_root) if data_root is not None else Path(root) / 'data'
+    args = parser().parse_args(['--data', str(data), '--out', str(Path(root) / 'runs'), '--experiments', tag])
     for name, value in settings.items():
         if not hasattr(args, name):
             raise ValueError(f'Unknown training setting: {name}')
@@ -149,7 +150,7 @@ def run_or_reuse(tag, context, settings, allow_training=False, resume=False):
     if not allow_training:
         print(f'{tag}: no trained checkpoint. Training disabled; result cells will show missing values.')
         return {'experiment': tag, 'status': 'not_trained', 'checkpoint': None}
-    args = experiment_args(paths['root'], settings, tag)
+    args = experiment_args(paths['root'], settings, tag, data_root=context['data'])
     args.resume = resume
     device = torch.device(args.device)
     if device.type == 'cuda' and not torch.cuda.is_available():

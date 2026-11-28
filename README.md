@@ -49,12 +49,23 @@ Clone with Git LFS installed to obtain the model checkpoints (`git lfs pull`). C
 
 Select this repository and branch `main`, with `oilsight/streamlit_app.py` as the main file. The requirements file is in that directory. The app needs the Git LFS checkpoints; CPU and memory limits may affect startup and inference speed. Verify the deployed app with an image after deployment.
 
-## Files
+## Project layout
 
+- `docs/OceanGuard_Project_Report.docx`: project methods, architecture diagrams and model comparison.
+- `docs/results/`: saved evaluation tables for the app checkpoints, full PyTorch GPU run and Keras GPU run.
+- `notebooks/`: PyTorch walkthrough, full GPU experiment notebook and Keras experiment notebook.
+- `data/`: local dataset location.
+- `backend/` and `frontend/`: standalone API and React frontend.
 - `oilsight/streamlit_app.py`: Streamlit entry point and inference bridge.
 - `frontend/src/streamlit-component.jsx`: interface source; `oilsight/streamlit-component.js` is the bundled component.
 - `ml/`: model definitions and inference routines.
 - `saved_models/` and `saved_models_v3/`: trained model checkpoints tracked by Git LFS.
 - `docs/demo-output.png`: example prediction.
+
+## Dataset and notebooks
+
+Download the [Oil Spill dataset](https://www.kaggle.com/datasets/nabilsherif/oil-spill/data) and place the extracted split folders directly under `data/`. Each split needs an `images/` directory and a `labels/` or `masks/` directory. The app can predict on an uploaded image without the dataset.
+
+Open notebooks from the project root or the `notebooks/` directory. Install the root requirements and Jupyter for the PyTorch notebooks. The full GPU notebook needs CUDA and keeps its generated files in `results_pytorch/full_gpu_training/`. The Keras notebook needs TensorFlow and Keras and writes real runs to `results_keras/`. Use the saved CSVs to review the recorded runs. The PyTorch notebooks keep training and test re-evaluation off by default.
 
 This is a research prototype. Class proportions shown in the app are predictions, not accuracy scores.
